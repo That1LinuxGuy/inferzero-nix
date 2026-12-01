@@ -9,25 +9,18 @@
   intel-compute-runtime,
   curl,
   libidn2,
-  source ? null,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation rec {
   pname = "inferzero";
-  version = "latest";
+  version = "2026.12.01.03";
 
-  # Pinned upstream name irrelevant to build output 
-  # Flake will provide the latest package
-  src =
-    if source != null then
-      source
-    else
-      fetchFromGitHub {
-        owner = "rizagp";
-        repo = "inferzero";
-        rev = "2026.11.23.09";
-        hash = "sha256-tMeJlyFJz/vVvkGF6E2VT5RjxtVj94FJsTJ5qK1i8o4=";
-      };
+  src = fetchFromGitHub {
+    owner = "rizagp";
+    repo = "inferzero";
+    rev = version;
+    hash = "sha256-Nd8Q7/4cJGVXmfusxZsg8SlDt1z66ORi4JjxyGDSqBs=";
+  };
 
   nativeBuildInputs = [ bash makeWrapper ];
 

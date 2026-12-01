@@ -1,4 +1,4 @@
-name: Update flake.lock
+name: Update inferzero
 
 on:
   schedule:
@@ -6,10 +6,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
-  group: update-flake-lock
+  group: update-inferzero
   cancel-in-progress: true
 
 jobs:
@@ -17,31 +18,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
 
-      - name: Update inferzero input
-        run: nix flake lock --update-input inferzero
+      - name: Update package from latest upstream release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: nix run nixpkgs#nix-update -- default --flake --url https://github.com/rizagp/inferzero
 
-      # PRs created with GITHUB_TOKEN do not trigger pull_request workflows.
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ vars.CI_APP_ID }}
-          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+      - name: Check for changes
+        id: changes
+        run: |
+          if ! git diff --quiet -- package.nix; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check flake
+        if: steps.changes.outputs.changed == 'true'
+        run: nix flake check
+
+      - name: Build package
+        if: steps.changes.outputs.changed == 'true'
+        run: nix build --print-build-logs
 
       - name: Create pull request
+        if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
-          token: ${{ steps.app-token.outputs.token }}
-          commit-message: "flake.lock: update inferzero"
-          title: "flake.lock: update inferzero"
+          commit-message: "inferzero: update upstream release"
+          title: "inferzero: update upstream release"
           body: |
-            Automated update of the locked inferzero source.
+            Automated upstream release update using nix-update.
 
-            CI will check the flake and build the package on this pull request.
+            The flake check and package build passed in the update workflow.
           branch: automation/update-inferzero
           delete-branch: true

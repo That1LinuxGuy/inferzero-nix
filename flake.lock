@@ -1,21 +1,5 @@
 {
   "nodes": {
-    "inferzero": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796140103,
-        "narHash": "sha256-qbx9VA494elAum1vCEsIE7ZaZPF9zuQmydudo8/IthM=",
-        "owner": "rizagp",
-        "repo": "inferzero",
-        "rev": "4c39b466e8ea8410f2bd5b6f155a0123d977dddc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "rizagp",
-        "repo": "inferzero",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795911899,
@@ -34,7 +18,6 @@
     },
     "root": {
       "inputs": {
-        "inferzero": "inferzero",
         "nixpkgs": "nixpkgs"
       }
     }

@@ -3,11 +3,11 @@
     "inferzero": {
       "flake": false,
       "locked": {
-        "lastModified": 1795829473,
-        "narHash": "sha256-XveO4QY55w52L4orOVOhdkwRMnCaIxSik+7pDtiLeBg=",
+        "lastModified": 1796140103,
+        "narHash": "sha256-qbx9VA494elAum1vCEsIE7ZaZPF9zuQmydudo8/IthM=",
         "owner": "rizagp",
         "repo": "inferzero",
-        "rev": "ebd3bb5fbe5229814b7816304ed61419de1ef67f",
+        "rev": "4c39b466e8ea8410f2bd5b6f155a0123d977dddc",
         "type": "github"
       },
       "original": {
@@ -18,11 +18,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {

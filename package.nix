@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation rec {
   pname = "inferzero";
-  version = "2026.12.01.03";
+  version = "2026.12.01.04";
 
   src = fetchFromGitHub {
     owner = "rizagp";

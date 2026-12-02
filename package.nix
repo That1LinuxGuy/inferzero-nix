@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
     owner = "rizagp";
     repo = "inferzero";
     rev = version;
-    hash = "sha256-Nd8Q7/4cJGVXmfusxZsg8SlDt1z66ORi4JjxyGDSqBs=";
+    hash = "sha256-JQgeKwqR1hIeTas+0rQL+krchSlkmrxN4SYQoQDue80=";
   };
 
   nativeBuildInputs = [ bash makeWrapper ];

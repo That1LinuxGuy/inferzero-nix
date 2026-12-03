@@ -7,6 +7,8 @@ A community nix flake for [inferzero](https://github.com/rizagp/inferzero), a C+
 
 This flake packages the `runz` command-line client and the `serverz` HTTP server.
 
+It is highly recommended to run this using the intel `xe` driver instead of the `i915` driver as performance gains are significant.
+
 ## Installation
 
 This project is currently intended for x86_64 Linux systems using Nix flakes.

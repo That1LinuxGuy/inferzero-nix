@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation rec {
   pname = "inferzero";
-  version = "2026.12.02.04";
+  version = "2026.12.03.01";
 
   src = fetchFromGitHub {
     owner = "rizagp";
     repo = "inferzero";
     rev = version;
-    hash = "sha256-JQgeKwqR1hIeTas+0rQL+krchSlkmrxN4SYQoQDue80=";
+    hash = "sha256-PVrkYNLOG5Ly90Xohj2EqrjBc14zmVd4O9QBH9fRHQ4=";
   };
 
   nativeBuildInputs = [ bash makeWrapper ];

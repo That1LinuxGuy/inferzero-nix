@@ -26,7 +26,9 @@ jobs:
       - name: Update package from latest upstream release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: nix run nixpkgs#nix-update -- default --flake --url https://github.com/rizagp/inferzero
+        run: |
+          . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh &&
+          nix run nixpkgs#nix-update -- default --flake --url https://github.com/rizagp/inferzero
 
       - name: Check for changes
         id: changes
